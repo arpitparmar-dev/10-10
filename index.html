@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10:10 PM — Four Months With You</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, and Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#090412',
+                        plum: '#1c0c33',
+                        twilight: '#271242',
+                        lavender: '#d8b4fe',
+                        rosegold: '#f4c2c2',
+                        champagne: '#f7e7ce',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 8s ease-in-out infinite',
+                        'glow': 'glow 4s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 25px -5px rgba(216, 180, 254, 0.22), inset 0 0 15px rgba(244, 194, 194, 0.08)' },
+                            '100%': { boxShadow: '0 0 46px 2px rgba(244, 194, 194, 0.34), inset 0 0 25px rgba(216, 180, 254, 0.16)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Atmospheric Styling & Zero Dead-Space Viewport Control */
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 0%, #261142 0%, #140826 48%, #090412 100%);
+            color: #f3e8ff;
+            overflow-x: hidden;
+        }
+
+        /* STRICT 100DVH LOCKED VIEW: Zero scrollable space below */
+        body.is-locked {
+            height: 100dvh;
+            max-height: 100dvh;
+            overflow: hidden !important;
+        }
+
+        body.is-locked #locked-view {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 100dvh;
+            max-height: 100dvh;
+            width: 100vw;
+            padding: clamp(12px, 2.2vh, 24px) 16px;
+            overflow: hidden;
+        }
+
+        body.is-locked #unlocked-view {
+            display: none !important;
+        }
+
+        /* UNLOCKED VIEW: Smooth scrolling with snug footer */
+        body.is-unlocked {
+            height: auto;
+            min-height: 100dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 44px;
+        }
+
+        body.is-unlocked #locked-view {
+            display: none !important;
+        }
+
+        body.is-unlocked #unlocked-view {
+            display: block !important;
+            animation: revealFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes revealFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ambient Nebula Glows */
+        .nebula-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(95px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+
+        /* Glassmorphic Card */
+        .romantic-card {
+            background: linear-gradient(145deg, rgba(28, 13, 49, 0.76) 0%, rgba(12, 5, 24, 0.9) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 194, 194, 0.28);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.78), 0 0 32px rgba(216, 180, 254, 0.14);
+        }
+
+        .timer-box {
+            background: linear-gradient(180deg, rgba(45, 22, 78, 0.72) 0%, rgba(18, 7, 34, 0.9) 100%);
+            border: 1px solid rgba(216, 180, 254, 0.32);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 10px 25px -5px rgba(0, 0, 0, 0.58);
+        }
+
+        /* Shimmer Headline Text */
+        .text-shimmer {
+            background: linear-gradient(135deg, #ffffff 0%, #f4c2c2 45%, #d8b4fe 85%, #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 8s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Drop Cap for Letter */
+        .letter-dropcap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-bottom: 2px;
+            color: #f4c2c2;
+            text-shadow: 0 0 20px rgba(244, 194, 194, 0.42);
+        }
+
+        /* Heartbeat Ripple Animation */
+        @keyframes rippleWave {
+            0% {
+                transform: translate(-50%, -50%) scale(0.4);
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(3.2);
+                opacity: 0;
+            }
+        }
+
+        .heartbeat-ring {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: 180px;
+            height: 180px;
+            border-radius: 9999px;
+            border: 2px solid rgba(244, 194, 194, 0.75);
+            box-shadow: 0 0 35px rgba(216, 180, 254, 0.55), inset 0 0 25px rgba(244, 194, 194, 0.35);
+            pointer-events: none;
+            z-index: 30;
+            animation: rippleWave 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Mini Constellation Node Glow */
+        .mini-star-btn.active {
+            background: rgba(244, 194, 194, 0.25);
+            border-color: rgba(244, 194, 194, 0.85);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(244, 194, 194, 0.5);
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+
+<body class="is-locked antialiased selection:bg-purple-500/30 selection:text-rose-200 relative">
+
+    <!-- Starfield & Shooting Stars Canvas -->
+    <canvas id="starfield-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="nebula-orb w-72 h-72 sm:w-96 sm:h-96 bg-purple-800/40 -top-20 -left-20 animate-pulse-slow"></div>
+    <div class="nebula-orb w-80 h-80 sm:w-[30rem] sm:h-[30rem] bg-rose-900/25 bottom-10 -right-24 animate-pulse-slow"
+        style="animation-delay: 2s;"></div>
+
+    <!-- =========================================================
+         1. LOCKED HOMEPAGE (Strictly 100dvh, Rich & Interactive)
+         ========================================================= -->
+    <section id="locked-view" class="relative z-10">
+
+        <!-- Top Bar: Expandable Whisper Drawer + Ambient Web Audio Chimes -->
+        <div class="w-full max-w-2xl flex flex-col items-center shrink-0">
+            <div class="w-full flex items-center justify-between gap-2">
+                <button id="whisper-pill-btn" type="button"
+                    class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/75 hover:bg-purple-900/85 border border-rose-200/30 text-xs sm:text-sm text-rose-100/95 font-sans transition-all duration-300 shadow-lg cursor-pointer backdrop-blur-md truncate">
+                    <span class="text-rose-300 group-hover:rotate-45 transition-transform shrink-0">✦</span>
+                    <span class="truncate">Why 10:10 PM? Tap for a whisper</span>
+                </button>
+
+                <button id="audio-toggle-locked" type="button"
+                    class="audio-toggle-trigger inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-purple-200/25 text-xs font-sans text-purple-100/90 transition-all duration-300 cursor-pointer backdrop-blur-md shrink-0"
+                    aria-label="Toggle ambient soft chime music">
+                    <span class="audio-icon-el">🔇</span>
+                    <span class="audio-label-el">Chimes Off</span>
+                </button>
+            </div>
+
+            <!-- Expandable Whisper Drawer -->
+            <div id="whisper-drawer"
+                class="hidden w-full mt-2 px-4 py-2.5 rounded-2xl bg-purple-950/85 border border-rose-200/25 text-center backdrop-blur-xl shadow-xl">
+                <p id="whisper-drawer-text"
+                    class="font-serif italic text-sm sm:text-base text-rose-100/95 leading-snug">
+                    “At exactly 10:10 PM four months ago, three years of being best friends turned into the greatest
+                    ‘yes’ of my life.”
+                </p>
+            </div>
+        </div>
+
+        <!-- Central Glassmorphic Dark-Purple Glowing Countdown Card -->
+        <div
+            class="romantic-card animate-glow rounded-3xl p-4 sm:p-7 max-w-2xl w-full text-center relative overflow-hidden my-auto">
+
+            <!-- Date Pill & Live Ticking IST Clock Pill -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5 sm:mb-3.5">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-rose-200/25 text-rose-200 text-[11px] sm:text-xs tracking-[0.16em] uppercase font-sans">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-300 animate-ping"></span>
+                    <span>Dec 10, 2026 • 10:10 PM IST</span>
+                </span>
+                <span id="ist-now"
+                    class="inline-flex items-center px-3 py-1 rounded-full bg-purple-900/45 border border-purple-200/25 text-purple-100 text-[11px] sm:text-xs tracking-wider font-sans tabular-nums">
+                    IST --:--:--
+                </span>
+            </div>
+
+            <!-- Headline -->
+            <h1
+                class="font-display text-2xl sm:text-4xl font-semibold tracking-tight text-shimmer leading-tight mb-1.5 sm:mb-2">
+                Waiting for the Minute Everything Changed
+            </h1>
+
+            <!-- Poetic Teaser -->
+            <p
+                class="font-serif italic text-sm sm:text-lg text-purple-200/85 max-w-lg mx-auto leading-snug mb-3.5 sm:mb-5">
+                “Until the clock returns to 10:10 PM, our four-month anniversary letter rests beneath the stars.”
+            </p>
+
+            <!-- Hours / Minutes / Seconds Countdown Boxes -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-md mx-auto mb-3.5 sm:mb-5" role="timer"
+                aria-live="polite">
+                <div class="timer-box rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-center">
+                    <span id="countdown-hours"
+                        class="font-display text-3xl sm:text-5xl font-bold text-white tracking-wider tabular-nums leading-none">
+                        --
+                    </span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.2em] text-rose-200/75 mt-1.5">
+                        Hours
+                    </span>
+                </div>
+
+                <div class="timer-box rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-center">
+                    <span id="countdown-minutes"
+                        class="font-display text-3xl sm:text-5xl font-bold text-white tracking-wider tabular-nums leading-none">
+                        --
+                    </span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.2em] text-rose-200/75 mt-1.5">
+                        Minutes
+                    </span>
+                </div>
+
+                <div class="timer-box rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-center">
+                    <span id="countdown-seconds"
+                        class="font-display text-3xl sm:text-5xl font-bold text-rose-200 tracking-wider tabular-nums leading-none">
+                        --
+                    </span>
+                    <span class="font-sans text-[10px] sm:text-xs uppercase tracking-[0.2em] text-rose-200/75 mt-1.5">
+                        Seconds
+                    </span>
+                </div>
+            </div>
+
+            <!-- Interactive 4-Star Mini '10:10 Constellation' Strip -->
+            <div class="pt-3 border-t border-purple-300/15 max-w-lg mx-auto">
+                <div class="flex items-center justify-center gap-2 sm:gap-3 mb-2">
+                    <button type="button" data-mini-star="0"
+                        class="mini-star-btn active px-2.5 py-1 rounded-full bg-white/5 border border-purple-200/25 text-[11px] font-sans text-purple-100 hover:border-rose-200/60 transition-all cursor-pointer">
+                        ✦ 3 Yrs Friends
+                    </button>
+                    <span class="text-purple-400/40 text-xs">─</span>
+                    <button type="button" data-mini-star="1"
+                        class="mini-star-btn px-2.5 py-1 rounded-full bg-white/5 border border-purple-200/25 text-[11px] font-sans text-purple-100 hover:border-rose-200/60 transition-all cursor-pointer">
+                        ✦ 10:10 PM Yes
+                    </button>
+                    <span class="text-purple-400/40 text-xs">─</span>
+                    <button type="button" data-mini-star="2"
+                        class="mini-star-btn px-2.5 py-1 rounded-full bg-white/5 border border-purple-200/25 text-[11px] font-sans text-purple-100 hover:border-rose-200/60 transition-all cursor-pointer">
+                        ✦ Across Miles
+                    </button>
+                    <span class="text-purple-400/40 text-xs">─</span>
+                    <button type="button" data-mini-star="3"
+                        class="mini-star-btn px-2.5 py-1 rounded-full bg-white/5 border border-purple-200/25 text-[11px] font-sans text-purple-100 hover:border-rose-200/60 transition-all cursor-pointer">
+                        ✦ 4 Months
+                    </button>
+                </div>
+                <p id="mini-constellation-caption"
+                    class="font-serif italic text-sm sm:text-base text-rose-100/90 min-h-[1.5rem] transition-opacity duration-200">
+                    “3 Years Best Friends — Every late-night talk and shared laugh built our home before we even began.”
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Interactive Dock: Shooting Star + Heartbeat Pulse + Preview Toggle -->
+        <div class="w-full max-w-2xl flex flex-col items-center gap-1.5 shrink-0">
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                <button id="locked-shoot-star-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-purple-700/70 via-fuchsia-800/60 to-rose-700/70 hover:from-purple-600/85 hover:to-rose-600/85 border border-rose-200/35 text-xs font-sans font-medium text-white shadow-lg transition-all duration-200 active:scale-95 cursor-pointer">
+                    <span>🌠</span>
+                    <span>Send a Shooting Star Across the Miles</span>
+                    <span id="wish-badge"
+                        class="px-1.5 py-0.5 rounded-full bg-white/15 text-[10px] tabular-nums">0</span>
+                </button>
+
+                <button id="heartbeat-pulse-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-400/15 hover:bg-rose-400/25 border border-rose-200/35 text-xs font-sans font-medium text-rose-100 transition-all duration-200 active:scale-95 cursor-pointer">
+                    <span>💓</span>
+                    <span>10:10 Heartbeat Pulse</span>
+                </button>
+            </div>
+
+            <p id="dock-status-line" class="font-sans text-[11px] text-purple-200/65 tracking-wide">
+                Unlocks automatically at 10:10 PM IST and remains open forever after
+            </p>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. UNLOCKED ANNIVERSARY EXPERIENCE (10:10 PM & Forever After)
+         ========================================================= -->
+    <div id="unlocked-view" class="relative z-10 max-w-3xl w-full mx-auto px-4 pt-5 sm:px-6 sm:pt-8 space-y-7">
+
+        <!-- Top Bar in Unlocked View -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <div
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-rose-200/25 text-xs font-sans tracking-[0.16em] uppercase text-rose-200 backdrop-blur-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-300"></span>
+                <span>10:10 PM IST • Unlocked Forever</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="audio-toggle-unlocked" type="button"
+                    class="audio-toggle-trigger inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-purple-200/25 text-xs font-sans text-purple-100/90 transition-all duration-300 cursor-pointer backdrop-blur-md">
+                    <span class="audio-icon-el">🔇</span>
+                    <span class="audio-label-el">Chimes Off</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- CONCISE, DEEPLY ROMANTIC 3-PARAGRAPH ANNIVERSARY LETTER -->
+        <article class="romantic-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-rose-400/12 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+                class="absolute -bottom-20 -left-20 w-64 h-64 bg-purple-400/12 rounded-full blur-3xl pointer-events-none">
+            </div>
+
+            <header class="text-center mb-8 border-b border-purple-300/15 pb-6">
+                <div
+                    class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-300/10 border border-rose-200/25 text-rose-200 text-xs tracking-[0.2em] uppercase font-sans mb-4">
+                    <span>10:10 PM</span>
+                    <span>•</span>
+                    <span>Four Months Together</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl font-semibold text-shimmer leading-tight mb-2">
+                    The Exact Minute Everything Changed
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-xl text-purple-200/85">
+                    Four months since 10:10 PM—and three years of loving my best friend
+                </p>
+            </header>
+
+            <div class="font-serif text-[1.22rem] sm:text-[1.34rem] text-purple-50/95 leading-[1.88] space-y-6">
+                <p class="font-serif italic text-2xl sm:text-3xl text-rose-200">
+                    Hey Jaanu,
+                </p>
+
+                <p class="letter-dropcap">
+                    I still smile every time I look at the clock and see 10:10 PM. Four months ago at that exact minute,
+                    after three years of being best friends and knowing everything about each other, you finally said
+                    yes to being mine. Honestly, going from best friends to dating you is still the best thing that’s
+                    ever happened to me, and nothing has felt the same since.
+                </p>
+
+                <p>
+                    Being in different colleges and dealing with the distance isn’t always easy, especially when I just
+                    wish you were right here instead of on a screen. Even then, talking to you between classes, hearing
+                    about your day, and having our late-night calls makes everything feel lighter. You somehow make even
+                    the most boring, tiring days worth it just by being there.
+                </p>
+
+                <p>
+                    Happy 4 months, Jaanu. Thank you for always sticking by me, for loving me the way you do, and for
+                    making these past four months so special. No matter how busy life gets or how many miles are between
+                    us, I’m always right here with you—and I can’t wait for all the 10:10 PMs we still have ahead.
+                </p>
+
+                <div
+                    class="pt-6 mt-6 border-t border-purple-300/15 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <p class="font-serif italic text-lg sm:text-xl text-purple-200/90">
+                            Happy 4-Month Anniversary, Jaanu.
+                        </p>
+                        <p class="font-display text-2xl sm:text-3xl text-rose-200 mt-0.5">
+                            Yours, Bitti ♡
+                        </p>
+                    </div>
+                    <span class="text-xs font-sans uppercase tracking-[0.18em] text-purple-300/65">
+                        Aug 10 → Dec 10, 2026 • 10:10 PM
+                    </span>
+                </div>
+            </div>
+        </article>
+
+        <!-- INTERACTIVE "OPEN WHEN..." MODAL ENVELOPES -->
+        <section class="romantic-card rounded-3xl p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <span class="text-xs font-sans uppercase tracking-[0.2em] text-rose-200/80">Interactive Keepsakes</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-semibold text-shimmer mt-1">
+                    Open When... Letters
+                </h2>
+                <p class="font-serif italic text-base sm:text-lg text-purple-200/80 mt-0.5">
+                    Tap an envelope whenever you want a piece of my heart close to you
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-6">
+                <button type="button" data-envelope="0"
+                    class="envelope-btn group rounded-2xl p-4 text-left bg-gradient-to-b from-purple-900/50 to-void/85 hover:from-purple-800/65 border border-purple-200/20 hover:border-rose-200/50 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">💌</span>
+                        <span class="text-[10px] font-sans uppercase tracking-widest text-rose-200/75">Open</span>
+                    </div>
+                    <h3 class="font-display text-base font-semibold text-white group-hover:text-rose-200">
+                        Open when you miss me
+                    </h3>
+                </button>
+
+                <button type="button" data-envelope="1"
+                    class="envelope-btn group rounded-2xl p-4 text-left bg-gradient-to-b from-purple-900/50 to-void/85 hover:from-purple-800/65 border border-purple-200/20 hover:border-rose-200/50 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">🌙</span>
+                        <span class="text-[10px] font-sans uppercase tracking-widest text-rose-200/75">Open</span>
+                    </div>
+                    <h3 class="font-display text-base font-semibold text-white group-hover:text-rose-200">
+                        Open when college feels heavy
+                    </h3>
+                </button>
+
+                <button type="button" data-envelope="2"
+                    class="envelope-btn group rounded-2xl p-4 text-left bg-gradient-to-b from-purple-900/50 to-void/85 hover:from-purple-800/65 border border-purple-200/20 hover:border-rose-200/50 transition-all duration-300 cursor-pointer">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-2xl group-hover:scale-110 transition-transform">✨</span>
+                        <span class="text-[10px] font-sans uppercase tracking-widest text-rose-200/75">Open</span>
+                    </div>
+                    <h3 class="font-display text-base font-semibold text-white group-hover:text-rose-200">
+                        Open at 10:10 PM any night
+                    </h3>
+                </button>
+            </div>
+
+            <!-- Interactive Memory Flip Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-5 border-t border-purple-300/15">
+                <button type="button" onclick="this.classList.toggle('is-flipped')"
+                    class="group rounded-2xl p-4 text-left bg-white/[0.03] hover:bg-white/[0.07] border border-purple-200/15 transition-all cursor-pointer">
+                    <span class="text-[11px] font-sans uppercase tracking-wider text-rose-200/80 block mb-1">✦ Memory
+                        Card 01</span>
+                    <p class="font-serif italic text-base text-purple-100">Three years of best friendship taught my
+                        heart how to love you effortlessly.</p>
+                </button>
+                <button type="button" onclick="this.classList.toggle('is-flipped')"
+                    class="group rounded-2xl p-4 text-left bg-white/[0.03] hover:bg-white/[0.07] border border-purple-200/15 transition-all cursor-pointer">
+                    <span class="text-[11px] font-sans uppercase tracking-wider text-rose-200/80 block mb-1">✦ Memory
+                        Card 02</span>
+                    <p class="font-serif italic text-base text-purple-100">August 10 at 10:10 PM turned four ordinary
+                        digits into our forever timestamp.</p>
+                </button>
+                <button type="button" onclick="this.classList.toggle('is-flipped')"
+                    class="group rounded-2xl p-4 text-left bg-white/[0.03] hover:bg-white/[0.07] border border-purple-200/15 transition-all cursor-pointer">
+                    <span class="text-[11px] font-sans uppercase tracking-wider text-rose-200/80 block mb-1">✦ Memory
+                        Card 03</span>
+                    <p class="font-serif italic text-base text-purple-100">No matter the miles between campuses, we look
+                        up at the exact same night sky.</p>
+                </button>
+            </div>
+        </section>
+
+        <footer class="text-center text-xs font-sans text-purple-300/50 tracking-wider">
+            10:10 PM IST • Four Months Together • Always & Forever
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         MODAL FOR "OPEN WHEN..." ENVELOPES
+         ========================================================= -->
+    <div id="envelope-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="romantic-card max-w-lg w-full rounded-3xl p-7 sm:p-9 relative">
+            <button id="close-modal-btn" type="button"
+                class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-purple-100 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Close letter modal">
+                ✕
+            </button>
+            <span id="modal-tag"
+                class="inline-block text-[11px] font-sans uppercase tracking-[0.2em] text-rose-200/80 mb-2">
+                Open When...
+            </span>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-semibold text-shimmer mb-3">
+                Open when you miss me
+            </h3>
+            <p id="modal-body" class="font-serif text-lg sm:text-xl text-purple-50/95 leading-relaxed mb-6">
+                ...
+            </p>
+            <div class="flex justify-end">
+                <button id="modal-done-btn" type="button"
+                    class="px-5 py-2 rounded-full bg-rose-300/20 hover:bg-rose-300/30 border border-rose-200/35 text-xs font-sans uppercase tracking-widest text-rose-100 transition-colors cursor-pointer">
+                    Fold Letter Back 💌
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         1. ISOLATED, DEPENDENCY-FREE 10:10 PM IST COUNTDOWN ENGINE
+         ========================================================= -->
+    <script>
+            (function () {
+                // Exact UTC epoch for Dec 10, 2026 at 10:10:00 PM IST (+05:30)
+                var TARGET_IST_MS = Date.UTC(2026, 11, 10, 16, 40, 0); // 1796920800000
+
+                var bodyEl = document.body;
+                var hoursEl = document.getElementById('countdown-hours');
+                var minutesEl = document.getElementById('countdown-minutes');
+                var secondsEl = document.getElementById('countdown-seconds');
+                var istNowEl = document.getElementById('ist-now');
+
+                var hasPermanentlyUnlocked = false;
+
+                function pad2(n) {
+                    var num = Math.max(0, Math.floor(Number(n) || 0));
+                    return num < 10 ? '0' + num : String(num);
+                }
+
+                function formatIstClock(utcMs) {
+                    var istDate = new Date(utcMs + 19800000);
+                    var h24 = istDate.getUTCHours();
+                    var m = istDate.getUTCMinutes();
+                    var s = istDate.getUTCSeconds();
+                    var ampm = h24 >= 12 ? 'PM' : 'AM';
+                    var h12 = h24 % 12;
+                    if (h12 === 0) h12 = 12;
+                    return 'IST ' + pad2(h12) + ':' + pad2(m) + ':' + pad2(s) + ' ' + ampm;
+                }
+
+                function applyViewState(unlocked) {
+                    if (!bodyEl) return;
+                    if (unlocked) {
+                        bodyEl.classList.remove('is-locked');
+                        bodyEl.classList.add('is-unlocked');
+                    } else {
+                        bodyEl.classList.remove('is-unlocked');
+                        bodyEl.classList.add('is-locked');
+                    }
+                }
+
+                function tickCountdown() {
+                    try {
+                        var nowMs = Date.now();
+                        if (istNowEl) {
+                            istNowEl.textContent = formatIstClock(nowMs);
+                        }
+
+                        var remainingMs = TARGET_IST_MS - nowMs;
+
+                        if (remainingMs <= 0) {
+                            if (hoursEl) hoursEl.textContent = '00';
+                            if (minutesEl) minutesEl.textContent = '00';
+                            if (secondsEl) secondsEl.textContent = '00';
+
+                            if (!hasPermanentlyUnlocked) {
+                                hasPermanentlyUnlocked = true;
+                                applyViewState(true);
+                                if (typeof window.triggerCelebrationStar === 'function') {
+                                    window.triggerCelebrationStar();
+                                }
+                            }
+                            return;
+                        }
+
+                        var totalSeconds = Math.floor(remainingMs / 1000);
+                        var hours = Math.floor(totalSeconds / 3600);
+                        var minutes = Math.floor((totalSeconds % 3600) / 60);
+                        var seconds = totalSeconds % 60;
+
+                        if (hoursEl) hoursEl.textContent = pad2(hours);
+                        if (minutesEl) minutesEl.textContent = pad2(minutes);
+                        if (secondsEl) secondsEl.textContent = pad2(seconds);
+
+                        applyViewState(false);
+                    } catch (err) { }
+                }
+
+                tickCountdown();
+                setInterval(tickCountdown, 250);
+                document.addEventListener('DOMContentLoaded', tickCountdown);
+                window.addEventListener('load', tickCountdown);
+            })();
+
+        /* =========================================================
+           2. INTERACTIVE LOCKED HOMEPAGE, CHIMES, MODALS & STARFIELD
+           ========================================================= */
+        (function () {
+            // Whisper Drawer Toggle & Cycling Quotes
+            var whisperBtn = document.getElementById('whisper-pill-btn');
+            var whisperDrawer = document.getElementById('whisper-drawer');
+            var whisperText = document.getElementById('whisper-drawer-text');
+            var whispers = [
+                '“At exactly 10:10 PM four months ago, three years of being best friends turned into the greatest ‘yes’ of my life.”',
+                '“Every single evening at 10:10 PM, no matter where we are, my heart pauses and smiles for you.”',
+                '“Different campuses, miles apart—yet one heartbeat synced to 10:10 PM.”'
+            ];
+            var whisperIdx = 0;
+
+            if (whisperBtn && whisperDrawer) {
+                whisperBtn.addEventListener('click', function () {
+                    var isHidden = whisperDrawer.classList.contains('hidden');
+                    if (isHidden) {
+                        whisperDrawer.classList.remove('hidden');
+                    } else {
+                        whisperIdx = (whisperIdx + 1) % whispers.length;
+                        if (whisperText) whisperText.textContent = whispers[whisperIdx];
+                        if (whisperIdx === 0) whisperDrawer.classList.add('hidden');
+                    }
+                    playSoftChime(523.25);
+                });
+            }
+
+            // 4-Star Mini '10:10 Constellation' Strip on Locked Homepage
+            var miniCaptions = [
+                '“3 Years Best Friends — Every late-night talk and shared laugh built our home before we even began.”',
+                '“Aug 10 • 10:10 PM Yes — The exact tick of the clock when you said yes and changed my whole world.”',
+                '“Across the Miles — Separate colleges, same night sky, and a love that only grows steadier every day.”',
+                '“4 Months Tonight — Four months of loving you, with a lifetime of 10:10 PMs still ahead of us.”'
+            ];
+            var miniCaptionEl = document.getElementById('mini-constellation-caption');
+            var miniStarBtns = document.querySelectorAll('.mini-star-btn');
+
+            miniStarBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var idx = Number(btn.getAttribute('data-mini-star')) || 0;
+                    miniStarBtns.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    if (miniCaptionEl && miniCaptions[idx]) {
+                        miniCaptionEl.textContent = miniCaptions[idx];
+                    }
+                    spawnShootingStar();
+                    playSoftChime(554.37 + idx * 45);
+                });
+            });
+
+            // Shooting Star Sender & Wish Counter
+            var lockedShootBtn = document.getElementById('locked-shoot-star-btn');
+            var wishBadge = document.getElementById('wish-badge');
+            var dockStatusLine = document.getElementById('dock-status-line');
+            var wishCount = 0;
+
+            if (lockedShootBtn) {
+                lockedShootBtn.addEventListener('click', function () {
+                    wishCount += 1;
+                    if (wishBadge) wishBadge.textContent = String(wishCount);
+                    if (dockStatusLine) {
+                        dockStatusLine.textContent = wishCount === 1
+                            ? '1 shooting star sent across the miles to you ✨'
+                            : wishCount + ' shooting stars sent across the miles to you ✨';
+                    }
+                    spawnShootingStar();
+                    spawnShootingStar();
+                    playSoftChime(659.25);
+                });
+            }
+
+            // 10:10 Heartbeat Pulse Ripple Button
+            var heartbeatBtn = document.getElementById('heartbeat-pulse-btn');
+            if (heartbeatBtn) {
+                heartbeatBtn.addEventListener('click', function () {
+                    triggerHeartbeatRipple();
+                    playSoftChime(440);
+                    setTimeout(function () { playSoftChime(554.37); }, 180);
+                    if (dockStatusLine) {
+                        dockStatusLine.textContent = 'Sent a 10:10 PM heartbeat pulse across the distance 💓';
+                    }
+                });
+            }
+
+            function triggerHeartbeatRipple() {
+                try {
+                    var ring1 = document.createElement('div');
+                    ring1.className = 'heartbeat-ring';
+                    document.body.appendChild(ring1);
+
+                    setTimeout(function () {
+                        var ring2 = document.createElement('div');
+                        ring2.className = 'heartbeat-ring';
+                        document.body.appendChild(ring2);
+                        setTimeout(function () { ring2.remove(); }, 1450);
+                    }, 220);
+
+                    setTimeout(function () { ring1.remove(); }, 1450);
+                } catch (e) { }
+            }
+
+            // Web Audio Soft Chime Synthesizer
+            var audioEnabled = false;
+            var audioCtx = null;
+
+            function playSoftChime(freq) {
+                if (!audioEnabled) return;
+                var tone = freq || 523.25;
+                try {
+                    if (!audioCtx) {
+                        var AC = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AC();
+                    }
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    var now = audioCtx.currentTime;
+                    var osc = audioCtx.createOscillator();
+                    var harmonic = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(tone, now);
+                    harmonic.type = 'triangle';
+                    harmonic.frequency.setValueAtTime(tone * 1.5, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+
+                    osc.connect(gain);
+                    harmonic.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    harmonic.start(now);
+                    osc.stop(now + 1.55);
+                    harmonic.stop(now + 1.55);
+                } catch (e) { }
+            }
+
+            window.triggerCelebrationChime = playSoftChime;
+
+            document.querySelectorAll('.audio-toggle-trigger').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    audioEnabled = !audioEnabled;
+                    document.querySelectorAll('.audio-icon-el').forEach(function (el) {
+                        el.textContent = audioEnabled ? '✨' : '🔇';
+                    });
+                    document.querySelectorAll('.audio-label-el').forEach(function (el) {
+                        el.textContent = audioEnabled ? 'Chimes On' : 'Chimes Off';
+                    });
+                    if (audioEnabled) playSoftChime(587.33);
+                });
+            });
+
+            // "Open When..." Modal Envelopes
+            var envelopes = [
+                {
+                    tag: 'Open When You Miss Me',
+                    title: 'Close your eyes for five seconds, my love',
+                    body: 'Whenever the miles between our campuses feel too quiet, remember that under the exact same sky, I am carrying you in every thought. Three years of best friendship taught us how to stay close without even trying, and four months of loving you has made my heart yours completely.'
+                },
+                {
+                    tag: 'Open When College Feels Heavy',
+                    title: 'Take a deep breath—I am so proud of you',
+                    body: 'Whenever classes, deadlines, or life feel overwhelming, pause and let yourself breathe. You are one of the strongest, kindest people I have ever known—I watched you shine as my best friend for three years, and I admire you even more today. I am always in your corner.'
+                },
+                {
+                    tag: 'Open at 10:10 PM Any Night',
+                    title: 'Another 10:10 PM, and I still choose you',
+                    body: 'Whenever you glance at the clock and see 10:10 PM, know that my heart still skips the exact same beat it did when you said yes. You are my best friend, my favorite person, and my forever wish come true.'
+                }
+            ];
+
+            var modalEl = document.getElementById('envelope-modal');
+            var modalTag = document.getElementById('modal-tag');
+            var modalTitle = document.getElementById('modal-title');
+            var modalBody = document.getElementById('modal-body');
+            var closeModalBtn = document.getElementById('close-modal-btn');
+            var modalDoneBtn = document.getElementById('modal-done-btn');
+
+            function closeModal() {
+                if (!modalEl) return;
+                modalEl.classList.add('hidden');
+                modalEl.classList.remove('flex');
+            }
+
+            document.querySelectorAll('.envelope-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var idx = Number(btn.getAttribute('data-envelope')) || 0;
+                    var item = envelopes[idx];
+                    if (item && modalEl) {
+                        if (modalTag) modalTag.textContent = item.tag;
+                        if (modalTitle) modalTitle.textContent = item.title;
+                        if (modalBody) modalBody.textContent = item.body;
+                        modalEl.classList.remove('hidden');
+                        modalEl.classList.add('flex');
+                        playSoftChime(659.25);
+                    }
+                });
+            });
+
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+            if (modalDoneBtn) modalDoneBtn.addEventListener('click', closeModal);
+            if (modalEl) {
+                modalEl.addEventListener('click', function (e) {
+                    if (e.target === modalEl) closeModal();
+                });
+            }
+
+            // Starfield & Shooting Stars Canvas
+            var canvas = document.getElementById('starfield-canvas');
+            var ctx = canvas ? canvas.getContext('2d') : null;
+            var particles = [];
+            var shootingStars = [];
+            var width = 0;
+            var height = 0;
+
+            function spawnShootingStar() {
+                if (!width || !height) return;
+                shootingStars.push({
+                    x: Math.random() * width * 0.85,
+                    y: Math.random() * height * 0.42,
+                    len: Math.random() * 95 + 65,
+                    speed: Math.random() * 9 + 7,
+                    angle: (Math.PI / 180) * (25 + Math.random() * 15),
+                    alpha: 1
+                });
+            }
+
+            window.triggerCelebrationStar = spawnShootingStar;
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function initParticles() {
+                particles = [];
+                var count = Math.min(120, Math.floor((width * height) / 13000));
+                var palette = ['rgba(255,255,255,', 'rgba(216,180,254,', 'rgba(244,194,194,'];
+                for (var i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.7 + 0.4,
+                        colorBase: palette[Math.floor(Math.random() * palette.length)],
+                        alpha: Math.random() * 0.7 + 0.2,
+                        alphaSpeed: (Math.random() * 0.008 + 0.003) * (Math.random() < 0.5 ? 1 : -1),
+                        vx: (Math.random() - 0.5) * 0.14,
+                        vy: -Math.random() * 0.2 - 0.05
+                    });
+                }
+            }
+
+            function animateStarfield() {
+                if (!ctx) return;
+                try {
+                    ctx.clearRect(0, 0, width, height);
+                    for (var i = 0; i < particles.length; i++) {
+                        var p = particles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.alpha += p.alphaSpeed;
+                        if (p.alpha >= 0.92 || p.alpha <= 0.15) p.alphaSpeed *= -1;
+                        if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+                        if (p.x < -10) p.x = width + 10;
+                        if (p.x > width + 10) p.x = -10;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = p.colorBase + p.alpha.toFixed(3) + ')';
+                        ctx.fill();
+                    }
+
+                    for (var j = shootingStars.length - 1; j >= 0; j--) {
+                        var s = shootingStars[j];
+                        var tailX = s.x - Math.cos(s.angle) * s.len;
+                        var tailY = s.y - Math.sin(s.angle) * s.len;
+                        var grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+                        grad.addColorStop(0, 'rgba(255,240,245,' + s.alpha + ')');
+                        grad.addColorStop(0.5, 'rgba(244,194,194,' + (s.alpha * 0.55) + ')');
+                        grad.addColorStop(1, 'rgba(216,180,254,0)');
+
+                        ctx.beginPath();
+                        ctx.moveTo(s.x, s.y);
+                        ctx.lineTo(tailX, tailY);
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = 2.2;
+                        ctx.stroke();
+
+                        s.x += Math.cos(s.angle) * s.speed;
+                        s.y += Math.sin(s.angle) * s.speed;
+                        s.alpha -= 0.016;
+                        if (s.alpha <= 0) shootingStars.splice(j, 1);
+                    }
+                } catch (e) { }
+                requestAnimationFrame(animateStarfield);
+            }
+
+            try {
+                resizeCanvas();
+                initParticles();
+                animateStarfield();
+                setTimeout(spawnShootingStar, 800);
+                window.addEventListener('resize', function () {
+                    resizeCanvas();
+                    initParticles();
+                });
+            } catch (e) { }
+        })();
+    </script>
+</body>
+
+</html>
